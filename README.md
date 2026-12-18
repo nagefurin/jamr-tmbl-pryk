@@ -82,7 +82,3 @@ To publish:
 The deployment workflow publishes the Vite dist/ output. Vite uses the repository subpath /jamr-tmbl-pryk/ when running in GitHub Actions.
 
 GitHub Pages is currently not enabled for this repository. Its initial activation must be done in repository Settings. The configure-pages action's automated enablement requires a separate token with repository administration/Pages permissions, not the workflow's built-in GITHUB_TOKEN.
-
-## Local library handoff
-
-JADCM can launch this reader with a selected archive from its localhost library browser. It opens the Pages app with a short-lived `source` URL that points to JADCM's token-protected localhost archive endpoint. The controller fetches the archive into a browser `File` and loads it through the normal reader pipeline. This requires JADCM to be running and the browser to permit the Pages origin to access the local endpoint. The archive remains on the user's PC and is not uploaded to GitHub Pages.
