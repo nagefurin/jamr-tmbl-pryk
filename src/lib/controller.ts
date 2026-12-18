@@ -225,7 +225,7 @@ export class ReaderController {
         throw new Error("The local bridge returned an unsupported archive type.");
       }
 
-      // Remove the one-time bridge token from the visible URL after retrieval.
+      // Remove the short-lived bridge token from the visible URL after retrieval.
       history.replaceState(null, "", location.pathname + location.hash);
 
       const file = new File([blob], fileName, {
