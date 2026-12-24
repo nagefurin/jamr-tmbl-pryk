@@ -5,6 +5,7 @@ import { PageNavigation, ReaderRenderer } from "./reader";
 import { OcrManager, OCR_LABELS } from "./ocr";
 import { AnkiConnector } from "./anki";
 import { Texthooker } from "./texthooker";
+import { SoraRawCatalog } from "./soraraw";
 
 type FormKind = "b" | "s" | "i" | "n";
 type FormEntry = [keyof AppSettings, string, FormKind];
@@ -138,6 +139,7 @@ export class ReaderController {
   readonly ocr: OcrManager;
   readonly anki: AnkiConnector;
   readonly texthooker: Texthooker;
+  private readonly soraRawCatalog: SoraRawCatalog;
 
   private _dualEntryIndex: number | null = null;
   private _ankiJobSequence = 0;
@@ -164,6 +166,9 @@ export class ReaderController {
     this.texthooker = new Texthooker(
       this.$("txContent"), this.$("txStatus"), this.$("txReverseBtn"), this.$("txAlignBtn"), this.settings
     );
+    this.soraRawCatalog = new SoraRawCatalog(root, async (files) => {
+      await this.load(files);
+    });
     this.dropHandler = new DropHandler(
       this.$("fileOverlay"),
       (files) => { ReaderController.toast("Loading " + files.length + " item" + (files.length === 1 ? "" : "s") + "…"); void this.load(files); },
@@ -198,6 +203,11 @@ export class ReaderController {
     on("btnSelectFile", "click", () => this.$<HTMLInputElement>("fileInput").click());
     on("btnSelectFolder", "click", () => this.$<HTMLInputElement>("folderInput").click());
     on("btnOpenOptions", "click", () => this.show("optionsModal"));
+    on("btnBrowseSoraRaw", "click", () => { void this.soraRawCatalog.open(); });
+    on("btnCatalog", "click", () => {
+      this.$("fileOverlay").classList.remove("hidden");
+      void this.soraRawCatalog.open();
+    });
     on("fileInput", "change", (event) => {
       const input = event.target as HTMLInputElement;
       if (input.files) void this.load(Array.from(input.files));
@@ -817,6 +827,7 @@ export class ReaderController {
     if (this.destroyed) return;
     this.destroyed = true;
     this.dropHandler.destroy();
+    this.soraRawCatalog.destroy();
     this.ocr.destroy();
     this.renderer.destroy();
     this.texthooker.close();

@@ -23,6 +23,7 @@
       <div id="fileProtocolNotice" class="file-protocol-notice">
         This app needs to run from a local web server or HTTPS. Start it with npm run dev.
       </div>
+      <section id="localFilesView">
       <input id="fileInput" class="file-input-hidden" type="file" accept=".zip,.cbz,.epub,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.jxl" multiple />
       <input id="folderInput" class="file-input-hidden" type="file" webkitdirectory multiple />
       <div id="dropZone" class="drop-zone" role="button" tabindex="0">
@@ -33,9 +34,62 @@
       <div class="btn-row open-actions">
         <button id="btnSelectFile" class="btn btn-primary" type="button">Select files</button>
         <button id="btnSelectFolder" class="btn" type="button">Select folder</button>
+        <button id="btnBrowseSoraRaw" class="btn" type="button">Browse SoraRaw</button>
         <button id="btnOpenOptions" class="btn btn-icon" type="button" title="Options" aria-label="Options">⚙</button>
       </div>
       <p class="file-footnote">Your files stay in your browser. No upload or account required.</p>
+      </section>
+
+      <section id="soraRawView" class="sora-raw-view" hidden aria-label="SoraRaw manga catalog">
+        <header class="sora-header">
+          <div>
+            <h2 class="sora-heading">SoraRaw catalog</h2>
+            <p class="sora-subheading">Browse Japanese manga, choose a chapter, and read it here.</p>
+          </div>
+          <button id="soraBackToLocal" class="btn" type="button">Local files</button>
+        </header>
+
+        <div class="sora-catalog-panel" id="soraCatalogPanel">
+          <div class="sora-bridge-setup">
+            <div class="sora-bridge-row">
+              <div>
+                <strong>Browser bridge</strong>
+                <p>Install the userscript, open SoraRaw in another tab, then connect it with this code.</p>
+              </div>
+              <button id="soraPairBrowser" class="btn" type="button">Pair browser</button>
+            </div>
+            <div class="sora-bridge-code-row">
+              <code id="soraBridgeToken">Pairing…</code>
+              <button id="soraCopyBridgeToken" class="btn" type="button">Copy code</button>
+            </div>
+            <div id="soraBridgeStatus" class="sora-bridge-status" role="status" aria-live="polite">Waiting for the browser userscript…</div>
+            <p class="sora-bridge-install"><a href="/soraraw-bridge.user.js" target="_blank" rel="noreferrer">Install SoraRaw browser userscript</a> · <a href="https://soraraw.com/" target="_blank" rel="noreferrer">Open SoraRaw</a></p>
+          </div>
+          <div class="sora-tools">
+            <input id="soraSearchInput" class="opt-input sora-search" type="search" placeholder="Search loaded manga titles…" autocomplete="off" />
+            <button id="soraRefresh" class="btn" type="button">Sync first page</button>
+          </div>
+          <form id="soraUrlForm" class="sora-url-form">
+            <input id="soraUrlInput" class="opt-input" type="url" placeholder="Or paste a SoraRaw manga URL…" />
+            <button class="btn btn-primary" type="submit">Open series</button>
+          </form>
+          <div id="soraStatus" class="sora-status" role="status" aria-live="polite">Open the catalog to load manga titles.</div>
+          <div id="soraMangaGrid" class="sora-manga-grid"></div>
+          <div class="sora-list-footer">
+            <button id="soraLoadMore" class="btn" type="button">Load more titles</button>
+          </div>
+        </div>
+
+        <section id="soraDetailPanel" class="sora-detail-panel" hidden>
+          <div class="sora-detail-header">
+            <button id="soraBackToList" class="btn" type="button">← Catalog</button>
+            <h3 id="soraDetailTitle"></h3>
+          </div>
+          <div id="soraChapterList" class="sora-chapter-list"></div>
+        </section>
+
+        <p class="sora-footnote">SoraRaw data and chapter images pass from your browser tab to this local reader. No cookies are copied, and no Cloudflare challenge is automated.</p>
+      </section>
     </section>
   </div>
 
@@ -66,6 +120,7 @@
       <button id="btnAnki" class="sidebar-btn" type="button"><span class="sidebar-icon">▣</span><span class="label">Anki (E)</span></button>
       <button id="btnTexthooker" class="sidebar-btn" type="button"><span class="sidebar-icon">文</span><span class="label">Texthooker (C)</span></button>
       <button id="btnOptions" class="sidebar-btn" type="button"><span class="sidebar-icon">⚙</span><span class="label">Options (O)</span></button>
+      <button id="btnCatalog" class="sidebar-btn" type="button"><span class="sidebar-icon">冊</span><span class="label">SoraRaw catalog</span></button>
     </nav>
 
     <section id="optionsModal" class="modal-overlay" aria-label="Reader options">

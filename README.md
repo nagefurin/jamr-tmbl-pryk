@@ -48,6 +48,34 @@ For AnkiConnect, allow requests from the reader's origin in AnkiConnect's CORS s
 - Texthooker capture, edit, clear, copy, import/export, reverse order, alignment, and font controls.
 - Saved settings, JSON import/export, reset, and offline caching.
 
+## SoraRaw browser bridge (local development)
+
+The opening screen includes **Browse SoraRaw**. SoraRaw requests run from a browser userscript in a normal SoraRaw tab, not from Node.js or a server-side scraper. Complete any site verification manually in that browser tab. The userscript uses the browser's current SoraRaw session to read catalog and page metadata, then transfers the selected chapter to the local JAMR development server.
+
+### Setup
+
+1. Start JAMR with `npm run dev` and open the printed local URL.
+2. Open **Browse SoraRaw** in JAMR. Copy the pairing code shown in the Browser bridge panel.
+3. Install `public/soraraw-bridge.user.js` in Tampermonkey or a compatible userscript manager. Open the local install URL at `/soraraw-bridge.user.js` to install it.
+4. Open `https://soraraw.com` in another browser tab. Complete any Cloudflare or site verification yourself.
+5. In the userscript panel, choose **Connect / reconnect to JAMR**. Enter the local JAMR URL and paste the pairing code.
+6. Back in JAMR, choose **Sync first page**, then use **Load more titles** to page through the catalog. Select a manga and chapter to transfer it into the existing reader.
+
+Keep the SoraRaw tab open while browsing and transferring chapters. The userscript polls the local bridge for commands; chapter images are transferred directly to the local server with two concurrent image requests and are not uploaded to SoraRaw or another remote service.
+
+### Security and limitations
+
+- The bridge is local-development-only. The Vite middleware accepts a random 256-bit pairing token, rejects non-loopback clients, and exposes no public server endpoint or static Pages API.
+- The userscript's catalog and page-metadata fetches are same-origin browser requests with the browser's normal credentials. It does not read, copy, export, or send SoraRaw cookies.
+- Chapter image requests use explicit userscript host permissions for the observed SoraRaw image API and `rawcontent.top` hosts. If SoraRaw changes these hosts, update the userscript's `@connect` metadata deliberately.
+- The integration does not solve, replay, or automate Cloudflare challenges. A challenge page or upstream 403 is reported as an error; complete any required verification in the browser and retry.
+- Local image transfer is capped at 40 MiB per page and 300 MiB per chapter. Only one chapter transfer is held in memory at a time.
+- Static GitHub Pages builds do not include this local bridge. A hosted setup would require a separately secured bridge service and a different pairing model.
+
+## Source notes
+
+The metadata and image-restoration flow is informed by the public [Haruneko SoraRaw connector](https://github.com/manga-download/haruneko) (Unlicense). No Haruneko runtime dependency is added.
+
 ## Keyboard shortcuts
 
 | Key | Action |

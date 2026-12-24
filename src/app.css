@@ -363,3 +363,156 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .tx-header { padding: 11px; }
   .tx-title { font-size: 13px; }
 }
+
+
+/* SoraRaw catalog source. Its requests go through the local Vite proxy so the
+   browser can load catalog data and chapter images without cross-origin canvas taint. */
+.file-panel.sora-mode {
+  width: min(940px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 26px;
+  text-align: left;
+}
+#localFilesView[hidden], #soraRawView[hidden], #soraDetailPanel[hidden], #soraCatalogPanel[hidden] {
+  display: none !important;
+}
+.sora-header, .sora-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.sora-heading { margin: 0; font-size: 22px; font-weight: 700; }
+.sora-subheading { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+.sora-tools { display: flex; gap: 8px; margin-bottom: 9px; }
+.sora-search { flex: 1; min-width: 0; }
+.sora-url-form { display: flex; gap: 8px; margin-bottom: 10px; }
+.sora-url-form input { flex: 1; min-width: 0; }
+.sora-status {
+  min-height: 24px;
+  margin: 9px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.sora-status.error { color: #fca5a5; }
+.sora-manga-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: min(48vh, 430px);
+  overflow: auto;
+  padding: 2px 3px 2px 0;
+}
+.sora-manga-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.sora-manga-card:hover { border-color: var(--accent); background: rgba(99, 102, 241, .08); }
+.sora-manga-title { overflow-wrap: anywhere; font-size: 13px; font-weight: 650; line-height: 1.45; }
+.sora-manga-slug { overflow-wrap: anywhere; color: var(--faint); font-size: 9px; }
+.sora-empty {
+  grid-column: 1 / -1;
+  padding: 32px 14px;
+  color: var(--faint);
+  text-align: center;
+  font-size: 11px;
+}
+.sora-list-footer { display: flex; justify-content: center; margin-top: 12px; }
+.sora-detail-header { align-items: center; margin-bottom: 12px; }
+.sora-detail-header h3 { flex: 1; margin: 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+.sora-chapter-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  max-height: min(58vh, 520px);
+  overflow: auto;
+  padding: 2px 3px 2px 0;
+}
+.sora-chapter-button {
+  min-width: 0;
+  padding: 10px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-3);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.sora-chapter-button:hover:not(:disabled) { border-color: var(--accent); color: #fff; }
+.sora-chapter-button:disabled { opacity: .4; cursor: wait; }
+.sora-footnote {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-size: 9px;
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .file-panel.sora-mode { padding: 22px 16px; }
+  .sora-manga-grid { grid-template-columns: 1fr; max-height: 42vh; }
+  .sora-chapter-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 48vh; }
+  .sora-header { align-items: center; }
+}
+@media (max-width: 440px) {
+  .sora-url-form { align-items: stretch; flex-direction: column; }
+  .sora-tools { align-items: stretch; }
+  .sora-detail-header h3 { font-size: 14px; }
+  .sora-chapter-list { grid-template-columns: 1fr; }
+}
+
+
+/* Paired browser bridge setup */
+.sora-bridge-setup {
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+.sora-bridge-row, .sora-bridge-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sora-bridge-row strong { font-size: 11px; }
+.sora-bridge-row p {
+  margin: 4px 0 0;
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.sora-bridge-code-row { margin-top: 9px; }
+.sora-bridge-code-row code {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #c7d2fe;
+  font-size: 10px;
+  line-height: 1.5;
+  user-select: all;
+}
+.sora-bridge-status {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.sora-bridge-install { margin: 6px 0 0; font-size: 10px; }
+.sora-bridge-install a { color: #a5b4fc; text-decoration: underline; text-underline-offset: 2px; }
+.sora-bridge-install a:hover { color: #c7d2fe; }
